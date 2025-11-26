@@ -40,7 +40,7 @@ namespace TaskFlow.User_Controls
 
         public void CargarTareas()
         {
-            // ✅ VALIDACIÓN: Verificar que haya usuario autenticado
+            // VALIDACIÓN: Verificar que haya usuario autenticado
             if (!UserSession.IsLoggedIn)
             {
                 MessageBox.Show("No hay sesión activa. Por favor, inicia sesión nuevamente.",
@@ -49,7 +49,7 @@ namespace TaskFlow.User_Controls
                 return;
             }
 
-            // ✅ MODIFICADO: Pasar el IdUsuario al método de carga
+            // MODIFICADO: Pasar el IdUsuario al método de carga
             ModernDataGridView.CargarTareasDesdeDB(dataGridViewTareas, connectionString, UserSession.IdUsuario);
         }
 
@@ -92,7 +92,6 @@ namespace TaskFlow.User_Controls
 
         private void EditarTarea(int idTarea)
         {
-            // ✅ SEGURIDAD: Verificar propiedad antes de editar
             if (!VerificarPropiedadTarea(idTarea))
             {
                 MessageBox.Show("No tienes permisos para editar esta tarea.",
@@ -100,8 +99,12 @@ namespace TaskFlow.User_Controls
                 return;
             }
 
-            MessageBox.Show($"Editar tarea ID: {idTarea}\n\nAquí abrirías tu formulario de edición",
-                "Editar Tarea", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            FormNuevaTarea form = new FormNuevaTarea(connectionString, idTarea);
+
+            if (form.ShowDialog() == DialogResult.OK)
+            {
+                CargarTareas();
+            }
         }
 
         // ✅ NUEVO MÉTODO: Verificar que la tarea pertenece al usuario
@@ -179,7 +182,7 @@ namespace TaskFlow.User_Controls
 
         private void btnCrearTarea_Click_1(object sender, EventArgs e)
         {
-            // ✅ VALIDACIÓN: Verificar sesión activa
+            // Verificar sesión activa
             if (!UserSession.IsLoggedIn)
             {
                 MessageBox.Show("No hay sesión activa. Por favor, inicia sesión nuevamente.",
@@ -187,14 +190,67 @@ namespace TaskFlow.User_Controls
                 return;
             }
 
+            // Verificar que existan proyectos antes de abrir el formulario
+            if (!ExistenProyectos())
+            {
+                DialogResult resultado = MessageBox.Show(
+                    "No tienes proyectos creados. Las tareas deben pertenecer a un proyecto.\n\n¿Deseas crear un proyecto ahora?",
+                    "Sin Proyectos",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (resultado == DialogResult.Yes)
+                {
+                    // Abrir formulario de crear proyecto
+                    FormProyecto formProyecto = new FormProyecto();
+                    if (formProyecto.ShowDialog() == DialogResult.OK)
+                    {
+                        // Proyecto creado, ahora abrir formulario de tarea
+                        AbrirFormularioTarea();
+                    }
+                }
+                return;
+            }
+
+            // Si hay proyectos, abrir el formulario normalmente
+            AbrirFormularioTarea();
+        }
+
+        //Verificar si el usuario tiene proyectos
+        private bool ExistenProyectos()
+        {
+            try
+            {
+                using (var conn = new System.Data.SqlClient.SqlConnection(connectionString))
+                {
+                    conn.Open();
+                    string query = "SELECT COUNT(*) FROM Proyectos WHERE Activo = 1 AND IdUsuario = @IdUsuario";
+
+                    using (var cmd = new System.Data.SqlClient.SqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@IdUsuario", UserSession.IdUsuario);
+                        int count = (int)cmd.ExecuteScalar();
+                        return count > 0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al verificar proyectos: {ex.Message}",
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+        }
+
+        // Encapsular la apertura del formulario de tarea
+        private void AbrirFormularioTarea()
+        {
             FormNuevaTarea formNueva = new FormNuevaTarea(connectionString);
 
             if (formNueva.ShowDialog() == DialogResult.OK)
             {
                 // Recargar las tareas después de agregar una nueva
                 CargarTareas();
-                MessageBox.Show("¡Tarea agregada con éxito!", "TaskFlow",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
     }

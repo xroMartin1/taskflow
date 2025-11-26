@@ -95,7 +95,7 @@
             cuiLabel1.Content = "Mis\\ Tareas";
             cuiLabel1.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
             cuiLabel1.HorizontalAlignment = StringAlignment.Center;
-            cuiLabel1.Location = new Point(10, 14);
+            cuiLabel1.Location = new Point(12, 15);
             cuiLabel1.Margin = new Padding(4, 3, 4, 3);
             cuiLabel1.Name = "cuiLabel1";
             cuiLabel1.Size = new Size(138, 33);
@@ -106,6 +106,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.WhiteSmoke;
             Controls.Add(cuiLabel1);
             Controls.Add(btnCrearTarea);
             Controls.Add(flowLayoutPanel1);

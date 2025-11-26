@@ -28,16 +28,18 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.SuspendLayout();
+            SuspendLayout();
             // 
             // FormProyecto
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(500, 450);
-            this.Name = "FormProyecto";
-            this.Text = "Proyecto";
-            this.ResumeLayout(false);
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.WhiteSmoke;
+            ClientSize = new Size(583, 519);
+            Margin = new Padding(4, 3, 4, 3);
+            Name = "FormProyecto";
+            Text = "Proyecto";
+            ResumeLayout(false);
         }
 
         #endregion

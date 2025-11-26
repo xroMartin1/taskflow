@@ -370,24 +370,25 @@ namespace TaskFlow.App_Code
         {
             // ✅ AGREGADO: Filtro WHERE p.IdUsuario = @IdUsuario
             string query = @"
-                SELECT 
-                    t.IdTarea,
-                    t.Titulo,
-                    t.Descripcion,
-                    t.Completada,
-                    p.Nombre as NombreProyecto,
-                    t.Prioridad,
-                    t.FechaLimite
-                FROM Tareas t
-                INNER JOIN Proyectos p ON t.IdProyecto = p.IdProyecto
-                WHERE t.Completada = 0 AND p.IdUsuario = @IdUsuario
-                ORDER BY 
-                    CASE t.Prioridad 
-                        WHEN 'Alta' THEN 1 
-                        WHEN 'Media' THEN 2 
-                        WHEN 'Baja' THEN 3 
-                    END,
-                    t.FechaLimite";
+            SELECT 
+                t.IdTarea,
+                t.Titulo,
+                t.Descripcion,
+                t.Completada,
+                p.Nombre as NombreProyecto,
+                t.Prioridad,
+                t.FechaLimite
+            FROM Tareas t
+            INNER JOIN Proyectos p ON t.IdProyecto = p.IdProyecto
+            WHERE p.IdUsuario = @IdUsuario
+            ORDER BY 
+                t.Completada,
+                CASE t.Prioridad 
+                    WHEN 'Alta' THEN 1 
+                    WHEN 'Media' THEN 2 
+                    WHEN 'Baja' THEN 3 
+                END,
+                t.FechaLimite";
 
             try
             {

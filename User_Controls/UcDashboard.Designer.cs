@@ -31,20 +31,20 @@
             tableLayoutPanel1 = new TableLayoutPanel();
             flowLayoutPanel1 = new FlowLayoutPanel();
             cuiPanel1 = new CuoreUI.Controls.cuiPanel();
-            lblNumeroPendientes = new CuoreUI.Controls.cuiLabel();
+            lblNumeroPendientes = new Label();
             lblDescripcionPendientes = new CuoreUI.Controls.cuiLabel();
             cuiPanel2 = new CuoreUI.Controls.cuiPanel();
-            lblNumeroCompletadas = new CuoreUI.Controls.cuiLabel();
+            lblNumeroCompletadas = new Label();
             lblDescripcionCompletadas = new CuoreUI.Controls.cuiLabel();
             cuiPanel3 = new CuoreUI.Controls.cuiPanel();
-            lblNumeroVencer = new CuoreUI.Controls.cuiLabel();
+            lblNumeroVencer = new Label();
             lblDescripcionVencer = new CuoreUI.Controls.cuiLabel();
             cuiPanel4 = new CuoreUI.Controls.cuiPanel();
-            lblNumeroProyectos = new CuoreUI.Controls.cuiLabel();
+            lblNumeroProyectos = new Label();
             lblDescripcionProyectos = new CuoreUI.Controls.cuiLabel();
             flowLayoutPanel2 = new FlowLayoutPanel();
             cuiPanel10 = new CuoreUI.Controls.cuiPanel();
-            panelTareasHoy = new CuoreUI.Controls.cuiPanel();
+            panelTareasPendientes = new CuoreUI.Controls.cuiPanel();
             cuiPictureBox1 = new CuoreUI.Controls.cuiPictureBox();
             cuiLabel5 = new CuoreUI.Controls.cuiLabel();
             cuiPanel11 = new CuoreUI.Controls.cuiPanel();
@@ -76,7 +76,7 @@
             tableLayoutPanel1.Controls.Add(flowLayoutPanel1, 0, 0);
             tableLayoutPanel1.Controls.Add(flowLayoutPanel2, 0, 1);
             tableLayoutPanel1.Controls.Add(flowLayoutPanel3, 0, 2);
-            tableLayoutPanel1.Location = new Point(14, 14);
+            tableLayoutPanel1.Location = new Point(38, 14);
             tableLayoutPanel1.Name = "tableLayoutPanel1";
             tableLayoutPanel1.RowCount = 3;
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 31.68044F));
@@ -122,17 +122,15 @@
             // 
             // lblNumeroPendientes
             // 
+            lblNumeroPendientes.AutoSize = true;
             lblNumeroPendientes.BackColor = Color.Transparent;
-            lblNumeroPendientes.Content = "5";
             lblNumeroPendientes.Font = new Font("Segoe UI", 26F, FontStyle.Bold);
-            lblNumeroPendientes.ForeColor = Color.FromArgb(37, 99, 235);
-            lblNumeroPendientes.HorizontalAlignment = StringAlignment.Center;
-            lblNumeroPendientes.Location = new Point(7, 21);
-            lblNumeroPendientes.Margin = new Padding(4, 3, 4, 3);
+            lblNumeroPendientes.ForeColor = Color.RoyalBlue;
+            lblNumeroPendientes.Location = new Point(11, 21);
             lblNumeroPendientes.Name = "lblNumeroPendientes";
-            lblNumeroPendientes.Size = new Size(36, 46);
-            lblNumeroPendientes.TabIndex = 1;
-            lblNumeroPendientes.VerticalAlignment = StringAlignment.Near;
+            lblNumeroPendientes.Size = new Size(40, 47);
+            lblNumeroPendientes.TabIndex = 7;
+            lblNumeroPendientes.Text = "5";
             // 
             // lblDescripcionPendientes
             // 
@@ -140,7 +138,7 @@
             lblDescripcionPendientes.Content = "Tareas\\ Pendientes";
             lblDescripcionPendientes.Font = new Font("Segoe UI", 10F);
             lblDescripcionPendientes.HorizontalAlignment = StringAlignment.Center;
-            lblDescripcionPendientes.Location = new Point(7, 63);
+            lblDescripcionPendientes.Location = new Point(18, 63);
             lblDescripcionPendientes.Margin = new Padding(4, 3, 4, 3);
             lblDescripcionPendientes.Name = "lblDescripcionPendientes";
             lblDescripcionPendientes.Size = new Size(112, 21);
@@ -162,17 +160,15 @@
             // 
             // lblNumeroCompletadas
             // 
+            lblNumeroCompletadas.AutoSize = true;
             lblNumeroCompletadas.BackColor = Color.Transparent;
-            lblNumeroCompletadas.Content = "5";
             lblNumeroCompletadas.Font = new Font("Segoe UI", 26F, FontStyle.Bold);
-            lblNumeroCompletadas.ForeColor = Color.FromArgb(22, 163, 74);
-            lblNumeroCompletadas.HorizontalAlignment = StringAlignment.Center;
-            lblNumeroCompletadas.Location = new Point(9, 21);
-            lblNumeroCompletadas.Margin = new Padding(4, 3, 4, 3);
+            lblNumeroCompletadas.ForeColor = Color.Green;
+            lblNumeroCompletadas.Location = new Point(10, 21);
             lblNumeroCompletadas.Name = "lblNumeroCompletadas";
-            lblNumeroCompletadas.Size = new Size(36, 46);
-            lblNumeroCompletadas.TabIndex = 2;
-            lblNumeroCompletadas.VerticalAlignment = StringAlignment.Near;
+            lblNumeroCompletadas.Size = new Size(40, 47);
+            lblNumeroCompletadas.TabIndex = 6;
+            lblNumeroCompletadas.Text = "5";
             // 
             // lblDescripcionCompletadas
             // 
@@ -180,7 +176,7 @@
             lblDescripcionCompletadas.Content = "Completadas\\ Hoy";
             lblDescripcionCompletadas.Font = new Font("Segoe UI", 10F);
             lblDescripcionCompletadas.HorizontalAlignment = StringAlignment.Center;
-            lblDescripcionCompletadas.Location = new Point(6, 63);
+            lblDescripcionCompletadas.Location = new Point(14, 63);
             lblDescripcionCompletadas.Margin = new Padding(4, 3, 4, 3);
             lblDescripcionCompletadas.Name = "lblDescripcionCompletadas";
             lblDescripcionCompletadas.Size = new Size(121, 21);
@@ -202,17 +198,15 @@
             // 
             // lblNumeroVencer
             // 
+            lblNumeroVencer.AutoSize = true;
             lblNumeroVencer.BackColor = Color.Transparent;
-            lblNumeroVencer.Content = "5";
             lblNumeroVencer.Font = new Font("Segoe UI", 26F, FontStyle.Bold);
-            lblNumeroVencer.ForeColor = Color.FromArgb(234, 88, 12);
-            lblNumeroVencer.HorizontalAlignment = StringAlignment.Center;
-            lblNumeroVencer.Location = new Point(13, 21);
-            lblNumeroVencer.Margin = new Padding(4, 3, 4, 3);
+            lblNumeroVencer.ForeColor = Color.FromArgb(255, 128, 0);
+            lblNumeroVencer.Location = new Point(12, 21);
             lblNumeroVencer.Name = "lblNumeroVencer";
-            lblNumeroVencer.Size = new Size(36, 46);
-            lblNumeroVencer.TabIndex = 3;
-            lblNumeroVencer.VerticalAlignment = StringAlignment.Near;
+            lblNumeroVencer.Size = new Size(40, 47);
+            lblNumeroVencer.TabIndex = 5;
+            lblNumeroVencer.Text = "5";
             // 
             // lblDescripcionVencer
             // 
@@ -220,7 +214,7 @@
             lblDescripcionVencer.Content = "Por\\ Vencer";
             lblDescripcionVencer.Font = new Font("Segoe UI", 10F);
             lblDescripcionVencer.HorizontalAlignment = StringAlignment.Center;
-            lblDescripcionVencer.Location = new Point(4, 63);
+            lblDescripcionVencer.Location = new Point(13, 63);
             lblDescripcionVencer.Margin = new Padding(4, 3, 4, 3);
             lblDescripcionVencer.Name = "lblDescripcionVencer";
             lblDescripcionVencer.Size = new Size(82, 21);
@@ -242,17 +236,15 @@
             // 
             // lblNumeroProyectos
             // 
+            lblNumeroProyectos.AutoSize = true;
             lblNumeroProyectos.BackColor = Color.Transparent;
-            lblNumeroProyectos.Content = "5";
             lblNumeroProyectos.Font = new Font("Segoe UI", 26F, FontStyle.Bold);
-            lblNumeroProyectos.ForeColor = Color.FromArgb(147, 51, 234);
-            lblNumeroProyectos.HorizontalAlignment = StringAlignment.Center;
-            lblNumeroProyectos.Location = new Point(9, 21);
-            lblNumeroProyectos.Margin = new Padding(4, 3, 4, 3);
+            lblNumeroProyectos.ForeColor = Color.FromArgb(192, 0, 192);
+            lblNumeroProyectos.Location = new Point(10, 21);
             lblNumeroProyectos.Name = "lblNumeroProyectos";
-            lblNumeroProyectos.Size = new Size(36, 46);
+            lblNumeroProyectos.Size = new Size(40, 47);
             lblNumeroProyectos.TabIndex = 4;
-            lblNumeroProyectos.VerticalAlignment = StringAlignment.Near;
+            lblNumeroProyectos.Text = "5";
             // 
             // lblDescripcionProyectos
             // 
@@ -260,7 +252,7 @@
             lblDescripcionProyectos.Content = "Proyectos\\ Activos";
             lblDescripcionProyectos.Font = new Font("Segoe UI", 10F);
             lblDescripcionProyectos.HorizontalAlignment = StringAlignment.Center;
-            lblDescripcionProyectos.Location = new Point(10, 63);
+            lblDescripcionProyectos.Location = new Point(16, 63);
             lblDescripcionProyectos.Margin = new Padding(4, 3, 4, 3);
             lblDescripcionProyectos.Name = "lblDescripcionProyectos";
             lblDescripcionProyectos.Size = new Size(115, 21);
@@ -279,7 +271,7 @@
             // 
             // cuiPanel10
             // 
-            cuiPanel10.Controls.Add(panelTareasHoy);
+            cuiPanel10.Controls.Add(panelTareasPendientes);
             cuiPanel10.Controls.Add(cuiPictureBox1);
             cuiPanel10.Controls.Add(cuiLabel5);
             cuiPanel10.Location = new Point(3, 3);
@@ -291,17 +283,17 @@
             cuiPanel10.Size = new Size(440, 233);
             cuiPanel10.TabIndex = 0;
             // 
-            // panelTareasHoy
+            // panelTareasPendientes
             // 
-            panelTareasHoy.AutoScroll = true;
-            panelTareasHoy.Location = new Point(15, 41);
-            panelTareasHoy.Name = "panelTareasHoy";
-            panelTareasHoy.OutlineThickness = 1F;
-            panelTareasHoy.PanelColor = Color.White;
-            panelTareasHoy.PanelOutlineColor = Color.FromArgb(64, 128, 128, 128);
-            panelTareasHoy.Rounding = new Padding(8);
-            panelTareasHoy.Size = new Size(422, 181);
-            panelTareasHoy.TabIndex = 3;
+            panelTareasPendientes.AutoScroll = true;
+            panelTareasPendientes.Location = new Point(15, 41);
+            panelTareasPendientes.Name = "panelTareasPendientes";
+            panelTareasPendientes.OutlineThickness = 0F;
+            panelTareasPendientes.PanelColor = Color.White;
+            panelTareasPendientes.PanelOutlineColor = Color.Transparent;
+            panelTareasPendientes.Rounding = new Padding(0);
+            panelTareasPendientes.Size = new Size(411, 181);
+            panelTareasPendientes.TabIndex = 3;
             // 
             // cuiPictureBox1
             // 
@@ -352,11 +344,11 @@
             panelProximasVencer.AutoScroll = true;
             panelProximasVencer.Location = new Point(14, 41);
             panelProximasVencer.Name = "panelProximasVencer";
-            panelProximasVencer.OutlineThickness = 1F;
+            panelProximasVencer.OutlineThickness = 0F;
             panelProximasVencer.PanelColor = Color.White;
-            panelProximasVencer.PanelOutlineColor = Color.FromArgb(64, 128, 128, 128);
-            panelProximasVencer.Rounding = new Padding(8);
-            panelProximasVencer.Size = new Size(422, 181);
+            panelProximasVencer.PanelOutlineColor = Color.Transparent;
+            panelProximasVencer.Rounding = new Padding(0);
+            panelProximasVencer.Size = new Size(410, 181);
             panelProximasVencer.TabIndex = 4;
             // 
             // cuiPictureBox2
@@ -379,7 +371,7 @@
             // cuiLabel6
             // 
             cuiLabel6.BackColor = Color.Transparent;
-            cuiLabel6.Content = "Tareas\\ Pendientes";
+            cuiLabel6.Content = "Tareas\\ por\\ vencer";
             cuiLabel6.Font = new Font("Segoe UI", 13F);
             cuiLabel6.HorizontalAlignment = StringAlignment.Center;
             cuiLabel6.Location = new Point(43, 10);
@@ -416,11 +408,11 @@
             panelProgresoPorProyecto.AutoScroll = true;
             panelProgresoPorProyecto.Location = new Point(15, 32);
             panelProgresoPorProyecto.Name = "panelProgresoPorProyecto";
-            panelProgresoPorProyecto.OutlineThickness = 1F;
+            panelProgresoPorProyecto.OutlineThickness = 0F;
             panelProgresoPorProyecto.PanelColor = Color.White;
-            panelProgresoPorProyecto.PanelOutlineColor = Color.FromArgb(64, 128, 128, 128);
-            panelProgresoPorProyecto.Rounding = new Padding(8);
-            panelProgresoPorProyecto.Size = new Size(867, 164);
+            panelProgresoPorProyecto.PanelOutlineColor = Color.Transparent;
+            panelProgresoPorProyecto.Rounding = new Padding(0);
+            panelProgresoPorProyecto.Size = new Size(855, 164);
             panelProgresoPorProyecto.TabIndex = 4;
             // 
             // cuiLabel7
@@ -440,15 +432,20 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.WhiteSmoke;
             Controls.Add(tableLayoutPanel1);
             Name = "UcDashboard";
-            Size = new Size(934, 611);
+            Size = new Size(991, 611);
             tableLayoutPanel1.ResumeLayout(false);
             flowLayoutPanel1.ResumeLayout(false);
             cuiPanel1.ResumeLayout(false);
+            cuiPanel1.PerformLayout();
             cuiPanel2.ResumeLayout(false);
+            cuiPanel2.PerformLayout();
             cuiPanel3.ResumeLayout(false);
+            cuiPanel3.PerformLayout();
             cuiPanel4.ResumeLayout(false);
+            cuiPanel4.PerformLayout();
             flowLayoutPanel2.ResumeLayout(false);
             cuiPanel10.ResumeLayout(false);
             cuiPanel11.ResumeLayout(false);
@@ -473,18 +470,18 @@
         private CuoreUI.Controls.cuiLabel lblDescripcionProyectos;
         private CuoreUI.Controls.cuiPictureBox cuiPictureBox2;
         private CuoreUI.Controls.cuiLabel cuiLabel6;
-        private CuoreUI.Controls.cuiLabel lblNumeroPendientes;
-        private CuoreUI.Controls.cuiLabel lblNumeroCompletadas;
-        private CuoreUI.Controls.cuiLabel lblNumeroVencer;
-        private CuoreUI.Controls.cuiLabel lblNumeroProyectos;
         private CuoreUI.Controls.cuiPanel cuiPanel10;
         private CuoreUI.Controls.cuiPictureBox cuiPictureBox1;
         private CuoreUI.Controls.cuiLabel cuiLabel5;
-        private CuoreUI.Controls.cuiPanel panelTareasHoy;
+        private CuoreUI.Controls.cuiPanel panelTareasPendientes;
         private FlowLayoutPanel flowLayoutPanel3;
         private CuoreUI.Controls.cuiPanel cuiPanel13;
         private CuoreUI.Controls.cuiLabel cuiLabel7;
         private CuoreUI.Controls.cuiPanel panelProximasVencer;
         private CuoreUI.Controls.cuiPanel panelProgresoPorProyecto;
+        private Label lblNumeroProyectos;
+        private Label lblNumeroPendientes;
+        private Label lblNumeroCompletadas;
+        private Label lblNumeroVencer;
     }
 }

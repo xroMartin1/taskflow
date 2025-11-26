@@ -54,7 +54,7 @@
             btnCrearProyecto.ImageAutoCenter = true;
             btnCrearProyecto.ImageExpand = new Point(2, 2);
             btnCrearProyecto.ImageOffset = new Point(0, 0);
-            btnCrearProyecto.Location = new Point(786, 16);
+            btnCrearProyecto.Location = new Point(817, 10);
             btnCrearProyecto.Name = "btnCrearProyecto";
             btnCrearProyecto.NormalBackground = Color.FromArgb(37, 99, 235);
             btnCrearProyecto.NormalForeColor = Color.White;
@@ -76,9 +76,9 @@
             // 
             flowLayoutPanel1.Anchor = AnchorStyles.None;
             flowLayoutPanel1.AutoScroll = true;
-            flowLayoutPanel1.Location = new Point(3, 63);
+            flowLayoutPanel1.Location = new Point(3, 86);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new Size(985, 545);
+            flowLayoutPanel1.Size = new Size(985, 522);
             flowLayoutPanel1.TabIndex = 2;
             flowLayoutPanel1.Paint += flowLayoutPanel1_Paint;
             // 
@@ -87,10 +87,11 @@
             cuiLabel1.Content = "Mis\\ Proyectos";
             cuiLabel1.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
             cuiLabel1.HorizontalAlignment = StringAlignment.Center;
-            cuiLabel1.Location = new Point(16, 22);
+            cuiLabel1.Location = new Point(4, 15);
             cuiLabel1.Margin = new Padding(4, 3, 4, 3);
+            cuiLabel1.MaximumSize = new Size(250, 70);
             cuiLabel1.Name = "cuiLabel1";
-            cuiLabel1.Size = new Size(178, 30);
+            cuiLabel1.Size = new Size(203, 40);
             cuiLabel1.TabIndex = 3;
             cuiLabel1.VerticalAlignment = StringAlignment.Near;
             // 
@@ -98,6 +99,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.WhiteSmoke;
             Controls.Add(cuiLabel1);
             Controls.Add(flowLayoutPanel1);
             Controls.Add(btnCrearProyecto);

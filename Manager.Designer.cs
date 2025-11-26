@@ -30,6 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Manager));
             panelHeader = new CuoreUI.Controls.cuiPanel();
+            BtnCerrarSesion = new CuoreUI.Controls.cuiButton();
             cuiPictureBox1 = new CuoreUI.Controls.cuiPictureBox();
             label2 = new Label();
             label1 = new Label();
@@ -40,20 +41,19 @@
             btnTask = new CuoreUI.Controls.cuiButton();
             btnDashboard = new CuoreUI.Controls.cuiButton();
             panelContent = new CuoreUI.Controls.cuiPanel();
-            BtnCerrarSesion = new CuoreUI.Controls.cuiButton();
             panelHeader.SuspendLayout();
             panelMenu.SuspendLayout();
             SuspendLayout();
             // 
             // panelHeader
             // 
+            panelHeader.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panelHeader.Controls.Add(BtnCerrarSesion);
             panelHeader.Controls.Add(cuiPictureBox1);
             panelHeader.Controls.Add(label2);
             panelHeader.Controls.Add(label1);
             panelHeader.Controls.Add(lblUsuario);
-            panelHeader.Dock = DockStyle.Top;
-            panelHeader.Location = new Point(0, 0);
+            panelHeader.Location = new Point(0, 45);
             panelHeader.Name = "panelHeader";
             panelHeader.OutlineThickness = 0.1F;
             panelHeader.PanelColor = Color.White;
@@ -61,6 +61,44 @@
             panelHeader.Rounding = new Padding(0);
             panelHeader.Size = new Size(1184, 85);
             panelHeader.TabIndex = 0;
+            // 
+            // BtnCerrarSesion
+            // 
+            BtnCerrarSesion.CheckButton = false;
+            BtnCerrarSesion.Checked = false;
+            BtnCerrarSesion.CheckedBackground = Color.FromArgb(255, 106, 0);
+            BtnCerrarSesion.CheckedForeColor = Color.White;
+            BtnCerrarSesion.CheckedImageTint = Color.White;
+            BtnCerrarSesion.CheckedOutline = Color.FromArgb(255, 106, 0);
+            BtnCerrarSesion.Content = "Cerrar Sesión";
+            BtnCerrarSesion.DialogResult = DialogResult.None;
+            BtnCerrarSesion.Font = new Font("Microsoft Sans Serif", 9.75F);
+            BtnCerrarSesion.ForeColor = Color.Black;
+            BtnCerrarSesion.HoverBackground = Color.White;
+            BtnCerrarSesion.HoverForeColor = Color.Black;
+            BtnCerrarSesion.HoverImageTint = Color.White;
+            BtnCerrarSesion.HoverOutline = Color.FromArgb(32, 128, 128, 128);
+            BtnCerrarSesion.Image = null;
+            BtnCerrarSesion.ImageAutoCenter = true;
+            BtnCerrarSesion.ImageExpand = new Point(0, 0);
+            BtnCerrarSesion.ImageOffset = new Point(0, 0);
+            BtnCerrarSesion.Location = new Point(1061, 27);
+            BtnCerrarSesion.Name = "BtnCerrarSesion";
+            BtnCerrarSesion.NormalBackground = Color.White;
+            BtnCerrarSesion.NormalForeColor = Color.Black;
+            BtnCerrarSesion.NormalImageTint = Color.White;
+            BtnCerrarSesion.NormalOutline = Color.FromArgb(64, 128, 128, 128);
+            BtnCerrarSesion.OutlineThickness = 1F;
+            BtnCerrarSesion.PressedBackground = Color.WhiteSmoke;
+            BtnCerrarSesion.PressedForeColor = Color.FromArgb(32, 32, 32);
+            BtnCerrarSesion.PressedImageTint = Color.White;
+            BtnCerrarSesion.PressedOutline = Color.FromArgb(64, 128, 128, 128);
+            BtnCerrarSesion.Rounding = new Padding(8);
+            BtnCerrarSesion.Size = new Size(103, 34);
+            BtnCerrarSesion.TabIndex = 14;
+            BtnCerrarSesion.TextAlignment = StringAlignment.Center;
+            BtnCerrarSesion.TextOffset = new Point(0, 0);
+            BtnCerrarSesion.Click += BtnCerrarSesion_Click;
             // 
             // cuiPictureBox1
             // 
@@ -112,29 +150,28 @@
             lblUsuario.BackColor = Color.Transparent;
             lblUsuario.Content = "Bienvenido,\\ Admin";
             lblUsuario.Font = new Font("Segoe UI", 12F);
-            lblUsuario.HorizontalAlignment = StringAlignment.Center;
-            lblUsuario.Location = new Point(845, 39);
+            lblUsuario.HorizontalAlignment = StringAlignment.Far;
+            lblUsuario.Location = new Point(770, 33);
             lblUsuario.Margin = new Padding(4, 3, 4, 3);
             lblUsuario.Name = "lblUsuario";
-            lblUsuario.Size = new Size(171, 24);
+            lblUsuario.Size = new Size(278, 24);
             lblUsuario.TabIndex = 10;
             lblUsuario.VerticalAlignment = StringAlignment.Near;
-            lblUsuario.Load += lblUsuario_Load;
             // 
             // panelMenu
             // 
+            panelMenu.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             panelMenu.Controls.Add(btnReports);
             panelMenu.Controls.Add(btnProjects);
             panelMenu.Controls.Add(btnTask);
             panelMenu.Controls.Add(btnDashboard);
-            panelMenu.Dock = DockStyle.Left;
-            panelMenu.Location = new Point(0, 85);
+            panelMenu.Location = new Point(0, 130);
             panelMenu.Name = "panelMenu";
             panelMenu.OutlineThickness = 0.1F;
             panelMenu.PanelColor = Color.White;
             panelMenu.PanelOutlineColor = Color.FromArgb(64, 128, 128, 128);
             panelMenu.Rounding = new Padding(0);
-            panelMenu.Size = new Size(193, 611);
+            panelMenu.Size = new Size(193, 613);
             panelMenu.TabIndex = 1;
             // 
             // btnReports
@@ -158,7 +195,7 @@
             btnReports.ImageAutoCenter = false;
             btnReports.ImageExpand = new Point(0, 0);
             btnReports.ImageOffset = new Point(25, -1);
-            btnReports.Location = new Point(0, 191);
+            btnReports.Location = new Point(0, 171);
             btnReports.Name = "btnReports";
             btnReports.NormalBackground = Color.Transparent;
             btnReports.NormalForeColor = SystemColors.ControlText;
@@ -197,7 +234,7 @@
             btnProjects.ImageAutoCenter = false;
             btnProjects.ImageExpand = new Point(0, 0);
             btnProjects.ImageOffset = new Point(25, -1);
-            btnProjects.Location = new Point(0, 140);
+            btnProjects.Location = new Point(0, 120);
             btnProjects.Name = "btnProjects";
             btnProjects.NormalBackground = Color.Transparent;
             btnProjects.NormalForeColor = SystemColors.ControlText;
@@ -236,7 +273,7 @@
             btnTask.ImageAutoCenter = false;
             btnTask.ImageExpand = new Point(0, 0);
             btnTask.ImageOffset = new Point(25, -1);
-            btnTask.Location = new Point(0, 89);
+            btnTask.Location = new Point(0, 69);
             btnTask.Name = "btnTask";
             btnTask.NormalBackground = Color.Transparent;
             btnTask.NormalForeColor = SystemColors.ControlText;
@@ -275,7 +312,7 @@
             btnDashboard.ImageAutoCenter = false;
             btnDashboard.ImageExpand = new Point(0, 0);
             btnDashboard.ImageOffset = new Point(25, -1);
-            btnDashboard.Location = new Point(0, 38);
+            btnDashboard.Location = new Point(0, 18);
             btnDashboard.Name = "btnDashboard";
             btnDashboard.NormalBackground = Color.Transparent;
             btnDashboard.NormalForeColor = SystemColors.ControlText;
@@ -295,59 +332,21 @@
             // 
             // panelContent
             // 
-            panelContent.Dock = DockStyle.Fill;
-            panelContent.Location = new Point(193, 85);
+            panelContent.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            panelContent.Location = new Point(193, 130);
             panelContent.Name = "panelContent";
             panelContent.OutlineThickness = 0.1F;
             panelContent.PanelColor = Color.White;
             panelContent.PanelOutlineColor = Color.FromArgb(64, 128, 128, 128);
             panelContent.Rounding = new Padding(0);
-            panelContent.Size = new Size(991, 611);
+            panelContent.Size = new Size(991, 613);
             panelContent.TabIndex = 2;
-            // 
-            // BtnCerrarSesion
-            // 
-            BtnCerrarSesion.CheckButton = false;
-            BtnCerrarSesion.Checked = false;
-            BtnCerrarSesion.CheckedBackground = Color.FromArgb(255, 106, 0);
-            BtnCerrarSesion.CheckedForeColor = Color.White;
-            BtnCerrarSesion.CheckedImageTint = Color.White;
-            BtnCerrarSesion.CheckedOutline = Color.FromArgb(255, 106, 0);
-            BtnCerrarSesion.Content = "Cerrar Sesión";
-            BtnCerrarSesion.DialogResult = DialogResult.None;
-            BtnCerrarSesion.Font = new Font("Microsoft Sans Serif", 9.75F);
-            BtnCerrarSesion.ForeColor = Color.Black;
-            BtnCerrarSesion.HoverBackground = Color.White;
-            BtnCerrarSesion.HoverForeColor = Color.Black;
-            BtnCerrarSesion.HoverImageTint = Color.White;
-            BtnCerrarSesion.HoverOutline = Color.FromArgb(32, 128, 128, 128);
-            BtnCerrarSesion.Image = null;
-            BtnCerrarSesion.ImageAutoCenter = true;
-            BtnCerrarSesion.ImageExpand = new Point(0, 0);
-            BtnCerrarSesion.ImageOffset = new Point(0, 0);
-            BtnCerrarSesion.Location = new Point(1012, 33);
-            BtnCerrarSesion.Name = "BtnCerrarSesion";
-            BtnCerrarSesion.NormalBackground = Color.White;
-            BtnCerrarSesion.NormalForeColor = Color.Black;
-            BtnCerrarSesion.NormalImageTint = Color.White;
-            BtnCerrarSesion.NormalOutline = Color.FromArgb(64, 128, 128, 128);
-            BtnCerrarSesion.OutlineThickness = 1F;
-            BtnCerrarSesion.PressedBackground = Color.WhiteSmoke;
-            BtnCerrarSesion.PressedForeColor = Color.FromArgb(32, 32, 32);
-            BtnCerrarSesion.PressedImageTint = Color.White;
-            BtnCerrarSesion.PressedOutline = Color.FromArgb(64, 128, 128, 128);
-            BtnCerrarSesion.Rounding = new Padding(8);
-            BtnCerrarSesion.Size = new Size(153, 34);
-            BtnCerrarSesion.TabIndex = 14;
-            BtnCerrarSesion.TextAlignment = StringAlignment.Center;
-            BtnCerrarSesion.TextOffset = new Point(0, 0);
-            BtnCerrarSesion.Click += BtnCerrarSesion_Click;
             // 
             // Manager
             // 
             AutoScaleMode = AutoScaleMode.None;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            ClientSize = new Size(1184, 696);
+            ClientSize = new Size(1184, 743);
             Controls.Add(panelContent);
             Controls.Add(panelMenu);
             Controls.Add(panelHeader);

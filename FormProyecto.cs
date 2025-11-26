@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Configuration;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Windows.Forms;
@@ -7,7 +8,7 @@ namespace TaskFlow
 {
     public partial class FormProyecto : Form
     {
-        private string connectionString = "Server=localhost\\SQLEXPRESS;Database=TaskFlowDB;Integrated Security=true;";
+        private string connectionString = ConfigurationManager.ConnectionStrings["TaskFlowDB"].ConnectionString;
         private int? idProyecto = null; // null = nuevo, con valor = editar
         private Color colorSeleccionado = Color.FromArgb(59, 130, 246); // Azul por defecto
 
@@ -265,8 +266,8 @@ namespace TaskFlow
                     if (idProyecto == null)
                     {
                         // Crear nuevo proyecto
-                        query = @"INSERT INTO Proyectos (Nombre, Color, Activo, FechaCreacion) 
-                                 VALUES (@Nombre, @Color, 1, GETDATE())";
+                        query = @"INSERT INTO Proyectos (Nombre, Color, Activo, FechaCreacion, IdUsuario) 
+                                 VALUES (@Nombre, @Color, 1, GETDATE(), @IdUsuario)";
                     }
                     else
                     {
@@ -281,7 +282,9 @@ namespace TaskFlow
                         cmd.Parameters.AddWithValue("@Nombre", txtNombre.Text.Trim());
                         cmd.Parameters.AddWithValue("@Color", ColorToHex(colorSeleccionado));
 
-                        if (idProyecto != null)
+                        if (idProyecto == null)
+                            cmd.Parameters.AddWithValue("@IdUsuario", UserSession.IdUsuario);
+                        else
                             cmd.Parameters.AddWithValue("@IdProyecto", idProyecto);
 
                         cmd.ExecuteNonQuery();

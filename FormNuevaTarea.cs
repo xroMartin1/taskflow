@@ -19,6 +19,67 @@ namespace TaskFlow
         private Button btnGuardar;
         private Button btnCancelar;
 
+        private int? idTarea = null;
+        public FormNuevaTarea(string connString, int? idTareaEditar = null)
+        {
+            connectionString = connString;
+            idTarea = idTareaEditar;
+
+            InitializeComponent();
+            InicializarControles();
+            CargarProyectos();
+
+            if (idTarea != null)
+                CargarDatosTarea();
+        }
+
+        private void CargarDatosTarea()
+        {
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    string query = @"
+                    SELECT t.Titulo, t.Descripcion, t.IdProyecto, t.Prioridad, t.FechaLimite
+                    FROM Tareas t
+                    INNER JOIN Proyectos p ON t.IdProyecto = p.IdProyecto
+                    WHERE t.IdTarea = @IdTarea AND p.IdUsuario = @IdUsuario";
+
+                    SqlCommand cmd = new SqlCommand(query, conn);
+                    cmd.Parameters.AddWithValue("@IdTarea", idTarea);
+
+                    conn.Open();
+                    SqlDataReader reader = cmd.ExecuteReader();
+
+                    if (reader.Read())
+                    {
+                        txtTitulo.Text = reader["Titulo"].ToString();
+                        txtDescripcion.Text = reader["Descripcion"].ToString();
+                        cmbProyecto.SelectedValue = (int)reader["IdProyecto"];
+                        cmbPrioridad.SelectedItem = reader["Prioridad"].ToString();
+                        dtpFechaLimite.Value = Convert.ToDateTime(reader["FechaLimite"]);
+
+                        this.Text = "Editar Tarea";
+                    }
+                    else
+                    {
+                        // La tarea no existe o no pertenece al usuario
+                        MessageBox.Show("No tienes permisos para editar esta tarea.",
+                            "Acceso Denegado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        this.DialogResult = DialogResult.Cancel;
+                        this.Close();
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al cargar la tarea: {ex.Message}",
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+
         public FormNuevaTarea(string connString)
         {
             connectionString = connString;
@@ -137,7 +198,7 @@ namespace TaskFlow
                 Size = new Size(440, 30),
                 Font = new Font("Segoe UI", 10F),
                 Format = DateTimePickerFormat.Short,
-                MinDate = DateTime.Today
+                //MinDate = DateTime.Today
             };
             this.Controls.Add(dtpFechaLimite);
 
@@ -176,12 +237,28 @@ namespace TaskFlow
 
         private void CargarProyectos()
         {
+            // ✅ VALIDACIÓN: Verificar sesión activa
+            if (!UserSession.IsLoggedIn)
+            {
+                MessageBox.Show("No hay sesión activa. Por favor, inicia sesión nuevamente.",
+                    "Error de Sesión", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             try
             {
                 using (SqlConnection conn = new SqlConnection(connectionString))
                 {
-                    string query = "SELECT IdProyecto, Nombre FROM Proyectos WHERE Activo = 1 ORDER BY Nombre";
+                    // CORRECCIÓN: Filtrar proyectos por IdUsuario
+                    string query = @"SELECT IdProyecto, Nombre 
+                           FROM Proyectos 
+                           WHERE Activo = 1 AND IdUsuario = @IdUsuario 
+                           ORDER BY Nombre";
+
                     SqlCommand cmd = new SqlCommand(query, conn);
+
+                    // AGREGAR el parámetro del usuario actual
+                    cmd.Parameters.AddWithValue("@IdUsuario", UserSession.IdUsuario);
 
                     conn.Open();
                     SqlDataReader reader = cmd.ExecuteReader();
@@ -193,8 +270,18 @@ namespace TaskFlow
                     cmbProyecto.ValueMember = "IdProyecto";
                     cmbProyecto.DataSource = dt;
 
+                    // VALIDACIÓN: Verificar que hay proyectos disponibles
                     if (cmbProyecto.Items.Count > 0)
+                    {
                         cmbProyecto.SelectedIndex = 0;
+                    }
+                    else
+                    {
+                        MessageBox.Show("No tienes proyectos creados. Por favor, crea un proyecto primero.",
+                            "Sin Proyectos", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        this.DialogResult = DialogResult.Cancel;
+                        this.Close();
+                    }
                 }
             }
             catch (Exception ex)
@@ -206,53 +293,56 @@ namespace TaskFlow
 
         private void BtnGuardar_Click(object sender, EventArgs e)
         {
-            // Validaciones
             if (string.IsNullOrWhiteSpace(txtTitulo.Text))
             {
-                MessageBox.Show("El título es obligatorio", "Validación",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtTitulo.Focus();
+                MessageBox.Show("El título es obligatorio");
                 return;
             }
 
-            if (cmbProyecto.SelectedValue == null)
-            {
-                MessageBox.Show("Debe seleccionar un proyecto", "Validación",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                cmbProyecto.Focus();
-                return;
-            }
-
-            // Guardar en la base de datos
             try
             {
                 using (SqlConnection conn = new SqlConnection(connectionString))
                 {
-                    string query = @"
-                        INSERT INTO Tareas (Titulo, Descripcion, IdProyecto, Prioridad, FechaLimite, Completada)
-                        VALUES (@Titulo, @Descripcion, @IdProyecto, @Prioridad, @FechaLimite, 0)";
+                    conn.Open();
+                    SqlCommand cmd;
 
-                    SqlCommand cmd = new SqlCommand(query, conn);
+                    if (idTarea == null)
+                    {
+                        // INSERTAR
+                        cmd = new SqlCommand(@"
+                    INSERT INTO Tareas (Titulo, Descripcion, IdProyecto, Prioridad, FechaLimite, Completada)
+                    VALUES (@Titulo, @Descripcion, @IdProyecto, @Prioridad, @FechaLimite, 0)", conn);
+                    }
+                    else
+                    {
+                        // ACTUALIZAR
+                        cmd = new SqlCommand(@"
+                    UPDATE Tareas
+                    SET Titulo = @Titulo,
+                        Descripcion = @Descripcion,
+                        IdProyecto = @IdProyecto,
+                        Prioridad = @Prioridad,
+                        FechaLimite = @FechaLimite
+                    WHERE IdTarea = @IdTarea", conn);
+
+                        cmd.Parameters.AddWithValue("@IdTarea", idTarea);
+                    }
+
                     cmd.Parameters.AddWithValue("@Titulo", txtTitulo.Text.Trim());
                     cmd.Parameters.AddWithValue("@Descripcion", txtDescripcion.Text.Trim());
                     cmd.Parameters.AddWithValue("@IdProyecto", cmbProyecto.SelectedValue);
-                    cmd.Parameters.AddWithValue("@Prioridad", cmbPrioridad.SelectedItem.ToString());
+                    cmd.Parameters.AddWithValue("@Prioridad", cmbPrioridad.SelectedItem);
                     cmd.Parameters.AddWithValue("@FechaLimite", dtpFechaLimite.Value.Date);
 
-                    conn.Open();
                     cmd.ExecuteNonQuery();
-
-                    MessageBox.Show("Tarea creada exitosamente", "Éxito",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                    this.DialogResult = DialogResult.OK;
-                    this.Close();
                 }
+
+                this.DialogResult = DialogResult.OK;
+                this.Close();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al guardar la tarea: {ex.Message}", "Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Error al guardar: {ex.Message}");
             }
         }
 

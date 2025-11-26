@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Linq;
 using System.Text;
@@ -31,15 +32,19 @@ namespace TaskFlow
         // Diccionario para guardar los iconos originales de cada botón
         private Dictionary<CuoreUI.Controls.cuiButton, Image> iconosOriginales = new Dictionary<CuoreUI.Controls.cuiButton, Image>();
 
+        // ⭐ CAMPOS PARA LA BARRA DE TÍTULO PERSONALIZADA
+        private Panel barraTitulo;
+        private Button btnCerrar;
+        private Button btnMinimizar;
+
         public Manager(int Usuario)
         {
             InitializeComponent();
 
-            // ✅ CORRECCIÓN: Guardar el IdUsuario del parámetro
+            // Guardar el IdUsuario del parámetro
             IdUsuario = Usuario;
 
-            // ✅ OPCIÓN ADICIONAL: También guardarlo en UserSession para uso global
-            UserSession.IdUsuario = Usuario;
+            lblUsuario.Content = $"Bienvenido, {UserSession.Username}";
 
             // Agregar todos los botones del navbar a la lista
             navButtons.Add(btnDashboard);
@@ -53,11 +58,233 @@ namespace TaskFlow
             // Configurar estilo inicial de los botones
             ConfigurarEstiloNavbar();
 
+            // ⭐ CONFIGURAR BARRA DE TÍTULO PERSONALIZADA
+            this.FormBorderStyle = FormBorderStyle.None;
+            CrearBarraTituloPersonalizada();
+
             // Cargar Dashboard por defecto y marcarlo como activo
             UcDashboard uc = new UcDashboard();
             addUserControl(uc);
             SeleccionarBoton(btnDashboard);
         }
+
+        #region Barra de Título Personalizada
+
+        private void CrearBarraTituloPersonalizada()
+        {
+            barraTitulo = new Panel
+            {
+                Height = 45,
+                Dock = DockStyle.Top,
+                BackColor = Color.FromArgb(59, 130, 246),
+                Cursor = Cursors.Hand,
+                Name = "barraTitulo"
+            };
+
+            // Gradiente
+            barraTitulo.Paint += (s, e) =>
+            {
+                using (LinearGradientBrush brush = new LinearGradientBrush(
+                    barraTitulo.ClientRectangle,
+                    Color.FromArgb(59, 130, 246),
+                    Color.FromArgb(37, 99, 235),
+                    90f))
+                {
+                    e.Graphics.FillRectangle(brush, barraTitulo.ClientRectangle);
+                }
+
+                using (LinearGradientBrush shadow = new LinearGradientBrush(
+                    new Rectangle(0, barraTitulo.Height - 3, barraTitulo.Width, 3),
+                    Color.FromArgb(30, 0, 0, 0),
+                    Color.Transparent,
+                    90f))
+                {
+                    e.Graphics.FillRectangle(shadow, 0, barraTitulo.Height - 3, barraTitulo.Width, 3);
+                }
+            };
+
+            // Logo
+            PictureBox pbIcono = new PictureBox
+            {
+                Image = Properties.Resources.LogoTaskFlow__1_,
+                Size = new Size(30, 30),
+                Location = new Point(10, 7),
+                SizeMode = PictureBoxSizeMode.Zoom,
+                BackColor = Color.Transparent,
+                Cursor = Cursors.Hand
+            };
+
+            pbIcono.MouseEnter += (s, e) =>
+            {
+                pbIcono.Size = new Size(34, 34);
+                pbIcono.Location = new Point(8, 5);
+            };
+            pbIcono.MouseLeave += (s, e) =>
+            {
+                pbIcono.Size = new Size(30, 30);
+                pbIcono.Location = new Point(10, 7);
+            };
+
+            // Título
+            Label lblTitulo = new Label
+            {
+                Text = "TaskFlow",
+                Font = new Font("Segoe UI", 12F, FontStyle.Bold),
+                ForeColor = Color.White,
+                Location = new Point(50, 12),
+                AutoSize = true,
+                BackColor = Color.Transparent
+            };
+
+            // Botón Cerrar
+            btnCerrar = new Button
+            {
+                Text = "",
+                Size = new Size(45, 45),
+                BackColor = Color.Transparent,
+                FlatStyle = FlatStyle.Flat,
+                Cursor = Cursors.Hand,
+                TabStop = false,
+                Name = "btnCerrar"
+            };
+            btnCerrar.FlatAppearance.BorderSize = 0;
+
+            btnCerrar.Paint += (s, e) =>
+            {
+                using (Pen pen = new Pen(Color.White, 2))
+                {
+                    int padding = 14;
+                    e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+                    e.Graphics.DrawLine(pen, padding, padding, btnCerrar.Width - padding, btnCerrar.Height - padding);
+                    e.Graphics.DrawLine(pen, btnCerrar.Width - padding, padding, padding, btnCerrar.Height - padding);
+                }
+            };
+
+            btnCerrar.Click += (s, e) => Application.Exit();
+            btnCerrar.MouseEnter += (s, e) =>
+            {
+                btnCerrar.BackColor = Color.FromArgb(220, 38, 38);
+                btnCerrar.Invalidate();
+            };
+            btnCerrar.MouseLeave += (s, e) =>
+            {
+                btnCerrar.BackColor = Color.Transparent;
+                btnCerrar.Invalidate();
+            };
+
+            // Botón Minimizar
+            btnMinimizar = new Button
+            {
+                Text = "",
+                Size = new Size(45, 45),
+                BackColor = Color.Transparent,
+                FlatStyle = FlatStyle.Flat,
+                Cursor = Cursors.Hand,
+                TabStop = false,
+                Name = "btnMinimizar"
+            };
+            btnMinimizar.FlatAppearance.BorderSize = 0;
+
+            btnMinimizar.Paint += (s, e) =>
+            {
+                using (Pen pen = new Pen(Color.White, 2))
+                {
+                    int y = btnMinimizar.Height / 2;
+                    e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+                    e.Graphics.DrawLine(pen, 12, y, btnMinimizar.Width - 12, y);
+                }
+            };
+
+            btnMinimizar.Click += (s, e) => this.WindowState = FormWindowState.Minimized;
+            btnMinimizar.MouseEnter += (s, e) =>
+            {
+                btnMinimizar.BackColor = Color.FromArgb(37, 99, 235);
+                btnMinimizar.Invalidate();
+            };
+            btnMinimizar.MouseLeave += (s, e) =>
+            {
+                btnMinimizar.BackColor = Color.Transparent;
+                btnMinimizar.Invalidate();
+            };
+
+            barraTitulo.ClientSizeChanged += (s, e) =>
+            {
+                AjustarPosicionBotones();
+            };
+
+            barraTitulo.Controls.AddRange(new Control[] { pbIcono, lblTitulo, btnMinimizar, btnCerrar });
+
+            this.Controls.Add(barraTitulo);
+            this.Controls.SetChildIndex(barraTitulo, 0);
+
+            AjustarPosicionBotones();
+
+            barraTitulo.MouseDown += BarraTitulo_MouseDown;
+            barraTitulo.MouseMove += BarraTitulo_MouseMove;
+            barraTitulo.MouseUp += BarraTitulo_MouseUp;
+
+            lblTitulo.MouseDown += BarraTitulo_MouseDown;
+            lblTitulo.MouseMove += BarraTitulo_MouseMove;
+            lblTitulo.MouseUp += BarraTitulo_MouseUp;
+
+            pbIcono.MouseDown += BarraTitulo_MouseDown;
+            pbIcono.MouseMove += BarraTitulo_MouseMove;
+            pbIcono.MouseUp += BarraTitulo_MouseUp;
+        }
+
+        private void AjustarPosicionBotones()
+        {
+            if (barraTitulo != null && btnCerrar != null && btnMinimizar != null)
+            {
+                btnCerrar.Location = new Point(barraTitulo.Width - 45, 0);
+                btnMinimizar.Location = new Point(barraTitulo.Width - 90, 0);
+            }
+        }
+
+        private bool arrastrando = false;
+        private Point puntoInicio;
+
+        private void BarraTitulo_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                arrastrando = true;
+                puntoInicio = e.Location;
+            }
+        }
+
+        private void BarraTitulo_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (arrastrando)
+            {
+                Point nuevaPosicion = this.PointToScreen(e.Location);
+                this.Location = new Point(
+                    nuevaPosicion.X - puntoInicio.X,
+                    nuevaPosicion.Y - puntoInicio.Y
+                );
+            }
+        }
+
+        private void BarraTitulo_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                arrastrando = false;
+            }
+        }
+
+        protected override CreateParams CreateParams
+        {
+            get
+            {
+                const int CS_DROPSHADOW = 0x20000;
+                CreateParams cp = base.CreateParams;
+                cp.ClassStyle |= CS_DROPSHADOW;
+                return cp;
+            }
+        }
+
+        #endregion
 
         private void GuardarIconosOriginales()
         {
@@ -74,14 +301,12 @@ namespace TaskFlow
         {
             foreach (CuoreUI.Controls.cuiButton btn in navButtons)
             {
-                // Estilo base de los botones
                 btn.BackColor = colorInactivo;
                 btn.ForeColor = textoInactivo;
                 btn.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
                 btn.Cursor = Cursors.Hand;
                 btn.Padding = new Padding(20, 0, 0, 0);
 
-                // Efecto hover
                 btn.MouseEnter += Btn_MouseEnter;
                 btn.MouseLeave += Btn_MouseLeave;
             }
@@ -91,13 +316,11 @@ namespace TaskFlow
         {
             var btn = sender as CuoreUI.Controls.cuiButton;
 
-            // Solo aplicar hover si NO está activo
             if (btn.BackColor != colorActivo)
             {
                 btn.BackColor = colorHover;
                 btn.ForeColor = textoHover;
 
-                // Cambiar el icono a color hover (gris oscuro)
                 if (iconosOriginales.ContainsKey(btn))
                 {
                     btn.Image = CambiarColorIcono(iconosOriginales[btn], textoHover);
@@ -109,13 +332,11 @@ namespace TaskFlow
         {
             var btn = sender as CuoreUI.Controls.cuiButton;
 
-            // Solo restaurar si NO está activo
             if (btn.BackColor != colorActivo)
             {
                 btn.BackColor = colorInactivo;
                 btn.ForeColor = textoInactivo;
 
-                // Restaurar el icono a color inactivo (gris)
                 if (iconosOriginales.ContainsKey(btn))
                 {
                     btn.Image = CambiarColorIcono(iconosOriginales[btn], textoInactivo);
@@ -125,36 +346,28 @@ namespace TaskFlow
 
         private void SeleccionarBoton(CuoreUI.Controls.cuiButton botonSeleccionado)
         {
-            // Desactivar todos los botones
             foreach (CuoreUI.Controls.cuiButton btn in navButtons)
             {
                 btn.BackColor = colorInactivo;
                 btn.ForeColor = textoInactivo;
                 btn.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
 
-                // Restaurar icono a color inactivo
                 if (iconosOriginales.ContainsKey(btn))
                 {
                     btn.Image = CambiarColorIcono(iconosOriginales[btn], textoInactivo);
                 }
             }
 
-            // Activar el botón seleccionado
             botonSeleccionado.BackColor = colorActivo;
             botonSeleccionado.ForeColor = textoActivo;
             botonSeleccionado.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
 
-            // Cambiar icono a color activo (blanco)
             if (iconosOriginales.ContainsKey(botonSeleccionado))
             {
                 botonSeleccionado.Image = CambiarColorIcono(iconosOriginales[botonSeleccionado], textoActivo);
             }
         }
 
-        /// <summary>
-        /// Cambia el color de un icono/imagen a un color específico
-        /// Funciona mejor con iconos monocromáticos o con transparencia
-        /// </summary>
         private Image CambiarColorIcono(Image imagenOriginal, Color nuevoColor)
         {
             if (imagenOriginal == null) return null;
@@ -163,7 +376,6 @@ namespace TaskFlow
 
             using (Graphics g = Graphics.FromImage(bmp))
             {
-                // Crear una matriz de color para el reemplazo
                 ColorMatrix colorMatrix = new ColorMatrix(new float[][]
                 {
                     new float[] {0, 0, 0, 0, 0},
@@ -221,10 +433,6 @@ namespace TaskFlow
             SeleccionarBoton(btnReports);
         }
 
-        private void lblUsuario_Load(object sender, EventArgs e)
-        {
-        }
-
         private void cuiLabel3_Load(object sender, EventArgs e)
         {
         }
@@ -233,16 +441,13 @@ namespace TaskFlow
         {
         }
 
-        // ✅ MÉTODO ADICIONAL: Para obtener el IdUsuario desde otros lugares
         public int ObtenerIdUsuario()
         {
             return IdUsuario;
         }
 
-        // ✅ NUEVO: Funcionalidad de cerrar sesión
         private void BtnCerrarSesion_Click(object sender, EventArgs e)
         {
-            // Confirmar que el usuario desea cerrar sesión
             DialogResult resultado = MessageBox.Show(
                 "¿Estás seguro de que deseas cerrar sesión?",
                 "Cerrar Sesión",
@@ -256,17 +461,12 @@ namespace TaskFlow
             }
         }
 
-        /// <summary>
-        /// Método para cerrar sesión y volver al login
-        /// </summary>
         private void CerrarSesion()
         {
             try
             {
-                // 1. Limpiar la sesión del usuario
                 UserSession.Logout();
 
-                // 2. Opcional: Mostrar mensaje de despedida
                 MessageBox.Show(
                     "Has cerrado sesión correctamente.",
                     "TaskFlow",
@@ -274,14 +474,11 @@ namespace TaskFlow
                     MessageBoxIcon.Information
                 );
 
-                // 3. Cerrar el formulario Manager
                 this.Hide();
 
-                // 4. Mostrar el formulario de Login
                 Login loginForm = new Login();
                 loginForm.ShowDialog();
 
-                // 5. Cerrar completamente el formulario Manager después de que se cierre el Login
                 this.Close();
             }
             catch (Exception ex)
@@ -293,34 +490,6 @@ namespace TaskFlow
                     MessageBoxIcon.Error
                 );
             }
-        }
-
-        /// <summary>
-        /// ✅ OPCIONAL: Sobrescribir el evento FormClosing para limpiar sesión al cerrar la ventana
-        /// </summary>
-        protected override void OnFormClosing(FormClosingEventArgs e)
-        {
-            // Si se cierra la ventana directamente (X), preguntar si desea cerrar sesión
-            if (e.CloseReason == CloseReason.UserClosing && UserSession.IsLoggedIn)
-            {
-                DialogResult resultado = MessageBox.Show(
-                    "¿Deseas cerrar la aplicación? Esto cerrará tu sesión.",
-                    "Confirmar Salida",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question
-                );
-
-                if (resultado == DialogResult.No)
-                {
-                    e.Cancel = true; // Cancelar el cierre
-                    return;
-                }
-
-                // Si confirma, cerrar sesión
-                UserSession.Logout();
-            }
-
-            base.OnFormClosing(e);
         }
     }
 }

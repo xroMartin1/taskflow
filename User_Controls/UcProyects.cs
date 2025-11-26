@@ -23,15 +23,127 @@ namespace TaskFlow.User_Controls
             CargarProyectos();
         }
 
+
+
         private void ConfigurarFlowLayout()
         {
-            // Configurar el FlowLayoutPanel para 2 columnas con scroll
+            // ✅ CONFIGURACIÓN CORREGIDA para mantener 2 columnas
             flowLayoutPanel1.AutoScroll = true;
             flowLayoutPanel1.WrapContents = true;
             flowLayoutPanel1.FlowDirection = FlowDirection.LeftToRight;
             flowLayoutPanel1.Padding = new Padding(20);
+            flowLayoutPanel1.AutoSize = false;
 
-            // Si el FlowLayoutPanel no está anclado correctamente
+            // ✅ CRÍTICO: NO usar Dock.Fill, sino ajustar manualmente
+            // para que no tape el título y el botón
+            flowLayoutPanel1.Dock = DockStyle.None;
+            flowLayoutPanel1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+
+            // Ajustar posición y tamaño inicial
+            AjustarTamanoFlowLayout();
+
+            // ✅ Ajustar cuando cambia el tamaño
+            this.Resize += (s, e) =>
+            {
+                AjustarTamanoFlowLayout();
+                if (flowLayoutPanel1.Controls.Count > 0)
+                {
+                    AjustarAnchoTarjetas();
+                }
+            };
+
+            flowLayoutPanel1.Resize += (s, e) =>
+            {
+                if (flowLayoutPanel1.Controls.Count > 0)
+                {
+                    AjustarAnchoTarjetas();
+                }
+            };
+        }
+
+        private void AjustarTamanoFlowLayout()
+        {
+            // Buscar el título y el botón para calcular el espacio que ocupan
+            int topOffset = 0;
+
+            // Buscar todos los controles en la parte superior
+            foreach (Control ctrl in this.Controls)
+            {
+                if (ctrl != flowLayoutPanel1)
+                {
+                    int controlBottom = ctrl.Location.Y + ctrl.Height;
+                    if (controlBottom > topOffset)
+                    {
+                        topOffset = controlBottom;
+                    }
+                }
+            }
+
+            // Agregar margen adicional
+            topOffset +=2;
+
+            // Ajustar posición y tamaño del FlowLayoutPanel
+            flowLayoutPanel1.Location = new Point(0, topOffset);
+            flowLayoutPanel1.Size = new Size(this.Width, this.Height - topOffset);
+        }
+
+        private void AjustarAnchoTarjetas()
+        {
+            if (flowLayoutPanel1.Controls.Count == 0) return;
+
+            // ✅ Calcular ancho disponible REAL del FlowLayoutPanel
+            int anchoDisponible = flowLayoutPanel1.ClientSize.Width - flowLayoutPanel1.Padding.Horizontal;
+
+            // ✅ Restar el ancho de la barra de scroll
+            anchoDisponible -= SystemInformation.VerticalScrollBarWidth + 5;
+
+            // ✅ Calcular ancho de tarjeta para 2 columnas (con margen de 20px entre ellas)
+            int anchoTarjeta = (anchoDisponible - 20) / 2;
+
+            // ✅ Asegurar un ancho mínimo y máximo
+            anchoTarjeta = Math.Max(350, Math.Min(anchoTarjeta, 500));
+
+            // ✅ Actualizar ancho de todas las tarjetas existentes
+            foreach (Control ctrl in flowLayoutPanel1.Controls)
+            {
+                if (ctrl is Panel tarjeta)
+                {
+                    tarjeta.Width = anchoTarjeta;
+
+                    // Reposicionar elementos internos
+                    foreach (Control child in tarjeta.Controls)
+                    {
+                        if (child.Name == "btnEditar" || child.Tag?.ToString() == "btnEditar")
+                        {
+                            child.Location = new Point(anchoTarjeta - 80, child.Location.Y);
+                        }
+                        else if (child.Name == "btnEliminar" || child.Tag?.ToString() == "btnEliminar")
+                        {
+                            child.Location = new Point(anchoTarjeta - 45, child.Location.Y);
+                        }
+                        else if (child.Name == "lblPorcentaje" || child.Tag?.ToString() == "lblPorcentaje")
+                        {
+                            child.Location = new Point(anchoTarjeta - 45, child.Location.Y);
+                        }
+                        else if (child.Name == "barraFondo" || child is Panel && child.Location.Y == 105)
+                        {
+                            child.Width = anchoTarjeta - 40;
+                            // Actualizar barra de progreso interna
+                            if (child.Controls.Count > 0 && child.Controls[0] is Panel barraProgreso)
+                            {
+                                int progreso = (int)((barraProgreso.Width / (double)410) * 100);
+                                barraProgreso.Width = (int)((anchoTarjeta - 40) * progreso / 100.0);
+                            }
+                        }
+                        else if (child.Name == "lblPendientes" || (child is Label && child.Location.Y == 118 && child.Text.Contains("pendientes")))
+                        {
+                            child.Location = new Point(anchoTarjeta - child.Width - 20, child.Location.Y);
+                        }
+                    }
+                }
+            }
+
+            flowLayoutPanel1.Refresh();
         }
 
         private void flowLayoutPanel1_Paint(object sender, PaintEventArgs e)
@@ -73,7 +185,6 @@ namespace TaskFlow.User_Controls
                 {
                     conn.Open();
 
-                    // ✅ MODIFICADO: Agregado filtro WHERE p.IdUsuario = @idUsuario
                     string query = @"
                         SELECT 
                             p.IdProyecto,
@@ -90,7 +201,6 @@ namespace TaskFlow.User_Controls
 
                     using (SqlCommand cmd = new SqlCommand(query, conn))
                     {
-                        // ✅ AGREGADO: Parámetro del usuario autenticado
                         cmd.Parameters.AddWithValue("@idUsuario", UserSession.IdUsuario);
 
                         using (SqlDataReader reader = cmd.ExecuteReader())
@@ -131,6 +241,11 @@ namespace TaskFlow.User_Controls
                             {
                                 MostrarMensajeVacio();
                             }
+                            else
+                            {
+                                // ✅ Ajustar ancho después de cargar
+                                AjustarAnchoTarjetas();
+                            }
                         }
                     }
                 }
@@ -163,9 +278,12 @@ namespace TaskFlow.User_Controls
                                            int completadas, int pendientes, int progreso,
                                            Color colorBarra, Color colorFondo)
         {
+            // ✅ ANCHO FIJO para 2 columnas - calculado basándose en un ancho típico
+            int anchoTarjeta = 450;
+
             Panel tarjeta = new Panel
             {
-                Width = 450,
+                Width = anchoTarjeta,
                 Height = 140,
                 BackColor = Color.White,
                 Margin = new Padding(0, 0, 20, 20),
@@ -230,7 +348,8 @@ namespace TaskFlow.User_Controls
                 Cursor = Cursors.Hand,
                 Text = "✏️",
                 Font = new Font("Segoe UI", 10F),
-                Tag = idProyecto
+                Tag = idProyecto,
+                Name = "btnEditar"
             };
             btnEditar.FlatAppearance.BorderSize = 0;
             btnEditar.FlatAppearance.MouseOverBackColor = Color.FromArgb(243, 244, 246);
@@ -246,7 +365,8 @@ namespace TaskFlow.User_Controls
                 Cursor = Cursors.Hand,
                 Text = "🗑️",
                 Font = new Font("Segoe UI", 10F),
-                Tag = idProyecto
+                Tag = idProyecto,
+                Name = "btnEliminar"
             };
             btnEliminar.FlatAppearance.BorderSize = 0;
             btnEliminar.FlatAppearance.MouseOverBackColor = Color.FromArgb(254, 226, 226);
@@ -267,7 +387,8 @@ namespace TaskFlow.User_Controls
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(17, 24, 39),
                 Location = new Point(405, 80),
-                AutoSize = true
+                AutoSize = true,
+                Name = "lblPorcentaje"
             };
 
             Panel barraFondo = new Panel
@@ -275,7 +396,8 @@ namespace TaskFlow.User_Controls
                 Width = 410,
                 Height = 8,
                 BackColor = Color.FromArgb(229, 231, 235),
-                Location = new Point(20, 105)
+                Location = new Point(20, 105),
+                Name = "barraFondo"
             };
 
             Panel barraProgreso = new Panel
@@ -302,7 +424,8 @@ namespace TaskFlow.User_Controls
                 Font = new Font("Segoe UI", 8F, FontStyle.Regular),
                 ForeColor = Color.FromArgb(107, 114, 128),
                 Location = new Point(345, 118),
-                AutoSize = true
+                AutoSize = true,
+                Name = "lblPendientes"
             };
 
             tarjeta.Controls.Add(iconoPanel);
@@ -384,8 +507,6 @@ namespace TaskFlow.User_Controls
                     }
                 }
 
-                MessageBox.Show("Proyecto eliminado exitosamente", "Éxito",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 CargarProyectos();
             }

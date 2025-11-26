@@ -45,11 +45,10 @@
             // 
             // cuiLabel1
             // 
-            cuiLabel1.Anchor = AnchorStyles.None;
             cuiLabel1.Content = "Nombre\\ de\\ usuario";
             cuiLabel1.Font = new Font("Segoe UI", 10F);
             cuiLabel1.HorizontalAlignment = StringAlignment.Center;
-            cuiLabel1.Location = new Point(387, 262);
+            cuiLabel1.Location = new Point(387, 288);
             cuiLabel1.Margin = new Padding(4, 3, 4, 3);
             cuiLabel1.Name = "cuiLabel1";
             cuiLabel1.Size = new Size(125, 18);
@@ -58,11 +57,10 @@
             // 
             // cuiLabel2
             // 
-            cuiLabel2.Anchor = AnchorStyles.None;
             cuiLabel2.Content = "Contraseña";
             cuiLabel2.Font = new Font("Segoe UI", 10F);
             cuiLabel2.HorizontalAlignment = StringAlignment.Center;
-            cuiLabel2.Location = new Point(387, 352);
+            cuiLabel2.Location = new Point(387, 378);
             cuiLabel2.Margin = new Padding(4, 3, 4, 3);
             cuiLabel2.Name = "cuiLabel2";
             cuiLabel2.Size = new Size(80, 18);
@@ -71,7 +69,6 @@
             // 
             // btnLogin
             // 
-            btnLogin.Anchor = AnchorStyles.None;
             btnLogin.CheckButton = false;
             btnLogin.Checked = false;
             btnLogin.CheckedBackground = Color.FromArgb(255, 106, 0);
@@ -90,7 +87,7 @@
             btnLogin.ImageAutoCenter = true;
             btnLogin.ImageExpand = new Point(0, 0);
             btnLogin.ImageOffset = new Point(0, 0);
-            btnLogin.Location = new Point(387, 431);
+            btnLogin.Location = new Point(387, 457);
             btnLogin.Name = "btnLogin";
             btnLogin.NormalBackground = Color.RoyalBlue;
             btnLogin.NormalForeColor = Color.White;
@@ -110,7 +107,6 @@
             // 
             // TxtUsuario
             // 
-            TxtUsuario.Anchor = AnchorStyles.None;
             TxtUsuario.BackgroundColor = Color.White;
             TxtUsuario.Content = "";
             TxtUsuario.FocusBackgroundColor = Color.White;
@@ -121,7 +117,7 @@
             TxtUsuario.Image = Properties.Resources.user;
             TxtUsuario.ImageExpand = new Point(1, 1);
             TxtUsuario.ImageOffset = new Point(0, 0);
-            TxtUsuario.Location = new Point(387, 287);
+            TxtUsuario.Location = new Point(387, 313);
             TxtUsuario.Margin = new Padding(4);
             TxtUsuario.Multiline = false;
             TxtUsuario.Name = "TxtUsuario";
@@ -140,7 +136,6 @@
             // 
             // TxtContraseña
             // 
-            TxtContraseña.Anchor = AnchorStyles.None;
             TxtContraseña.BackgroundColor = Color.White;
             TxtContraseña.Content = "";
             TxtContraseña.FocusBackgroundColor = Color.White;
@@ -151,7 +146,7 @@
             TxtContraseña.Image = Properties.Resources.lock_keyhole;
             TxtContraseña.ImageExpand = new Point(0, 0);
             TxtContraseña.ImageOffset = new Point(0, 0);
-            TxtContraseña.Location = new Point(387, 377);
+            TxtContraseña.Location = new Point(387, 403);
             TxtContraseña.Margin = new Padding(4);
             TxtContraseña.Multiline = false;
             TxtContraseña.Name = "TxtContraseña";
@@ -170,11 +165,10 @@
             // 
             // cuiLabel4
             // 
-            cuiLabel4.Anchor = AnchorStyles.None;
             cuiLabel4.Content = "Gestión\\ de\\ Tareas\\ Simplificada";
             cuiLabel4.Font = new Font("Segoe UI", 10F);
             cuiLabel4.HorizontalAlignment = StringAlignment.Center;
-            cuiLabel4.Location = new Point(509, 213);
+            cuiLabel4.Location = new Point(509, 239);
             cuiLabel4.Margin = new Padding(4, 3, 4, 3);
             cuiLabel4.Name = "cuiLabel4";
             cuiLabel4.Size = new Size(190, 18);
@@ -183,11 +177,10 @@
             // 
             // cuiLabel5
             // 
-            cuiLabel5.Anchor = AnchorStyles.None;
-            cuiLabel5.Content = "Aun\\ no\\ tiene\\ una\\ cuenta\\?";
+            cuiLabel5.Content = "Aún\\ no\\ tiene\\ una\\ cuenta\\?";
             cuiLabel5.Font = new Font("Segoe UI", 10F);
             cuiLabel5.HorizontalAlignment = StringAlignment.Center;
-            cuiLabel5.Location = new Point(387, 495);
+            cuiLabel5.Location = new Point(387, 521);
             cuiLabel5.Margin = new Padding(4, 3, 4, 3);
             cuiLabel5.Name = "cuiLabel5";
             cuiLabel5.Size = new Size(163, 18);
@@ -196,17 +189,17 @@
             // 
             // cuiLabel6
             // 
-            cuiLabel6.Anchor = AnchorStyles.None;
             cuiLabel6.Content = "Registrese\\ ahora!";
             cuiLabel6.Cursor = Cursors.Hand;
             cuiLabel6.Font = new Font("Segoe UI", 9.75F, FontStyle.Underline, GraphicsUnit.Point, 0);
             cuiLabel6.HorizontalAlignment = StringAlignment.Center;
-            cuiLabel6.Location = new Point(549, 495);
+            cuiLabel6.Location = new Point(549, 521);
             cuiLabel6.Margin = new Padding(4, 3, 4, 3);
             cuiLabel6.Name = "cuiLabel6";
             cuiLabel6.Size = new Size(109, 18);
             cuiLabel6.TabIndex = 9;
             cuiLabel6.VerticalAlignment = StringAlignment.Near;
+            cuiLabel6.Click += cuiLabel6_Click;
             // 
             // linkLabel1
             // 
@@ -226,7 +219,7 @@
             cuiPictureBox1.BackColor = Color.Transparent;
             cuiPictureBox1.Content = Properties.Resources.LogoTaskFlow__1_;
             cuiPictureBox1.ImageTint = Color.White;
-            cuiPictureBox1.Location = new Point(1101, 614);
+            cuiPictureBox1.Location = new Point(1101, 659);
             cuiPictureBox1.Margin = new Padding(4, 3, 4, 3);
             cuiPictureBox1.Name = "cuiPictureBox1";
             cuiPictureBox1.OutlineThickness = 1F;
@@ -238,13 +231,12 @@
             // 
             // label2
             // 
-            label2.Anchor = AnchorStyles.None;
             label2.AutoSize = true;
             label2.BackColor = Color.Transparent;
             label2.Font = new Font("Segoe UI", 25F, FontStyle.Bold);
             label2.ForeColor = Color.FromArgb(38, 177, 134);
             label2.ImageAlign = ContentAlignment.MiddleRight;
-            label2.Location = new Point(591, 167);
+            label2.Location = new Point(591, 193);
             label2.Name = "label2";
             label2.Size = new Size(96, 46);
             label2.TabIndex = 16;
@@ -253,12 +245,11 @@
             // 
             // label1
             // 
-            label1.Anchor = AnchorStyles.None;
             label1.AutoSize = true;
             label1.BackColor = Color.Transparent;
             label1.Font = new Font("Segoe UI", 25F, FontStyle.Bold);
             label1.ForeColor = Color.FromArgb(20, 61, 118);
-            label1.Location = new Point(515, 167);
+            label1.Location = new Point(515, 193);
             label1.Name = "label1";
             label1.RightToLeft = RightToLeft.No;
             label1.Size = new Size(89, 46);
@@ -271,8 +262,8 @@
             // 
             AutoScaleMode = AutoScaleMode.None;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            BackColor = SystemColors.Control;
-            ClientSize = new Size(1184, 696);
+            BackColor = Color.WhiteSmoke;
+            ClientSize = new Size(1184, 741);
             Controls.Add(cuiPictureBox1);
             Controls.Add(label2);
             Controls.Add(label1);
